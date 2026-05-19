@@ -1,0 +1,46 @@
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function userOrgId() {
+      return request.auth.token.orgId;
+    }
+
+    function userRole() {
+      return request.auth.token.role;
+    }
+
+    function isEditor() {
+      return isAuthenticated() && userRole() == 'editor';
+    }
+
+    function belongsToOrg(orgId) {
+      return isAuthenticated() && userOrgId() == orgId;
+    }
+
+    match /organisations/{orgId} {
+      allow read: if belongsToOrg(orgId);
+      allow write: if false;
+
+      match /children/{childId} {
+        allow read: if belongsToOrg(orgId);
+
+        allow create: if belongsToOrg(orgId) && isEditor();
+
+        allow update: if belongsToOrg(orgId)
+          && isEditor()
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.createdBy == resource.data.createdBy;
+
+        allow delete: if belongsToOrg(orgId) && isEditor();
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "functions",
+  "scripts": {
+    "lint": "eslint --ext .js,.ts .",
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "serve": "npm run build && firebase emulators:start",
+    "shell": "npm run build && firebase functions:shell",
+    "start": "npm run shell",
+    "logs": "firebase functions:log",
+    "test": "npm run build && export FIREBASE_AUTH_EMULATOR_HOST=\"127.0.0.1:9099\" && export FIRESTORE_EMULATOR_HOST=\"127.0.0.1:8080\" && jest --runInBand",
+    "script:create_user": "npm run build && export FIREBASE_AUTH_EMULATOR_HOST=\"127.0.0.1:9099\" && export FIRESTORE_EMULATOR_HOST=\"127.0.0.1:8080\" && node lib/scripts/create_user_script.js"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.0.1"
+  },
+  "devDependencies": {
+    "firebase-functions-test": "^3.1.0",
+    "typescript": "5.8.3",
+    "@firebase/rules-unit-testing": "4.0.1",
+    "jest": "30.0.4",
+    "ts-jest": "29.4.0",
+    "@jest/globals": "30.0.4",
+    "@types/jest": "30.0.0",
+    "@babel/preset-typescript": "7.27.1"
+  },
+  "private": true
+}
