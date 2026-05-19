@@ -1,0 +1,6 @@
+node_modules/
+lib/
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
